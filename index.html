@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070B14">
+  <meta name="description" content="AIthena — MBA Applied AI Club at ITM Business School, Kharghar. Turning AI concepts into real-world business and campus impact.">
+  <title>AIthena — MBA Applied AI Club</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <header class="site-header" id="top">
+    <nav class="nav shell" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="AIthena home"><span class="brand-ai">AI</span><span>thena</span><span class="brand-mark">✳</span></a>
+      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+      <div class="nav-links">
+        <a href="#about">About</a><a href="#projects">Projects</a><a href="#events">Events</a><a href="#team">Team</a><a href="#contact">Contact</a>
+        <a class="nav-cta" href="https://www.instagram.com/aithena.itm" target="_blank" rel="noreferrer">Follow @aithena.itm <span>↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero shell">
+      <div class="hero-copy">
+        <div class="eyebrow reveal"><span class="live-dot"></span> MBA APPLIED AI <i></i> BATCH 2026–2028 <i></i> ITM KHARGHAR</div>
+        <h1 class="hero-title">Intelligence<br>in <span class="gradient-text">action.</span><br><span class="outline-text">Impact by design.</span></h1>
+        <p class="hero-description">We turn emerging AI into practical ideas, meaningful experiences, and real-world business and campus impact.</p>
+        <div class="hero-actions">
+          <a class="button button-primary magnetic" href="#projects">Explore projects <span>↘</span></a>
+          <a class="button button-ghost magnetic" href="https://campusflora.netlify.app/" target="_blank" rel="noreferrer"><span class="play-icon">▶</span> Live demo: CampusFlora AI <span>↗</span></a>
+        </div>
+        <div class="hero-footnote"><span class="tiny-line"></span> BUSINESS MINDS. AI-FIRST THINKING.</div>
+      </div>
+      <div class="hero-art">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+        <div class="hero-logo-wrap"><img class="hero-logo" src="AIthena%20Logo.webp" alt="AIthena club emblem"></div>
+        <div class="float-label label-top"><span class="label-pulse"></span> BUILD / EXPERIMENT / LEARN</div>
+        <div class="float-label label-bottom">APPLIED AI <b>↗</b></div>
+        <div class="hero-index">01 <span>—</span> 05</div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong data-count="01">01</strong><span>PROJECT SHIPPED</span></div>
+        <div class="stat"><strong data-count="04">04</strong><span>CORE PILLARS</span></div>
+        <div class="stat"><strong>AI<span class="stat-plus">+</span></strong><span>BUSINESS × TECHNOLOGY</span></div>
+        <div class="stat"><strong>23<span class="stat-small">.12.26</span></strong><span>OPENING CEREMONY</span></div>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about">
+      <div class="shell">
+        <div class="section-head reveal"><div><span class="section-kicker">01 / THE COLLECTIVE</span><h2>Curiosity is our<br><em>competitive edge.</em></h2></div><p>AIthena is the student-led Applied AI club at ITM. We bring business thinking and emerging technology together — then put ideas to work.</p></div>
+        <div class="pillar-grid">
+          <article class="pillar-card reveal"><span class="card-number">01</span><div class="pillar-icon">⌘</div><h3>Applied AI Projects</h3><p>Build useful AI-powered solutions that move beyond demos and address real problems.</p><span class="card-arrow">↗</span></article>
+          <article class="pillar-card reveal"><span class="card-number">02</span><div class="pillar-icon">◉</div><h3>Workshops & Peer Learning</h3><p>Learn by doing through hands-on sessions, experiments, and knowledge exchange.</p><span class="card-arrow">↗</span></article>
+          <article class="pillar-card reveal"><span class="card-number">03</span><div class="pillar-icon">✳</div><h3>Events & Media</h3><p>Create a campus space for conversations, showcases, challenges, and collaboration.</p><span class="card-arrow">↗</span></article>
+          <article class="pillar-card reveal"><span class="card-number">04</span><div class="pillar-icon">↗</div><h3>Industry Readiness</h3><p>Connect classroom learning to practical workflows, business use cases, and careers.</p><span class="card-arrow">↗</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section projects-section" id="projects">
+      <div class="shell">
+        <div class="section-head reveal"><div><span class="section-kicker">02 / BUILT BY THE CLUB</span><h2>Ideas, meet<br><em>execution.</em></h2></div><p>Small experiments can create meaningful change. Here’s a look at what we’re building and what’s next.</p></div>
+        <div id="projects-grid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <section class="section events-section" id="events">
+      <div class="shell">
+        <div class="section-head reveal"><div><span class="section-kicker">03 / WHAT’S HAPPENING</span><h2>Make room for<br><em>what’s next.</em></h2></div><p>From our first gathering to future build nights, workshops, and conversations — the journey is just getting started.</p></div>
+        <div class="timeline" id="events-list"></div>
+      </div>
+    </section>
+
+    <section class="section team-section" id="team">
+      <div class="shell">
+        <div class="section-head reveal"><div><span class="section-kicker">04 / THE PEOPLE</span><h2>Different minds.<br><em>One direction.</em></h2></div><p>A collaborative crew of curious builders, thinkers, organisers, and storytellers.</p></div>
+        <div class="team-grid" id="team-grid"></div>
+        <p class="team-note">Committee details are being updated. Follow our Instagram for introductions and announcements.</p>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="contact-grid-lines" aria-hidden="true"></div>
+      <div class="shell contact-inner reveal">
+        <span class="section-kicker">05 / YOUR MOVE</span>
+        <h2>Curious about AI?<br><span class="gradient-text">Let’s build something.</span></h2>
+        <p>Follow the experiments, join the conversations, and be part of the next wave of applied AI at ITM.</p>
+        <div class="contact-actions"><a class="button button-primary magnetic" href="https://www.instagram.com/aithena.itm" target="_blank" rel="noreferrer">Follow @aithena.itm ↗</a><a class="button button-ghost magnetic" href="https://www.linkedin.com/search/results/all/?keywords=AIthena%20ITM%20MBA%20Applied%20AI%20Club" target="_blank" rel="noreferrer">Find us on LinkedIn ↗</a></div>
+        <div class="contact-signature"><span class="brand"><span class="brand-ai">AI</span>thena<span class="brand-mark">✳</span></span><span>THE APPLIED AI COLLECTIVE</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer shell"><span>© <span id="year"></span> AIthena — MBA Applied AI Club</span><span>ITM Skills University · Kharghar, Navi Mumbai</span><a href="#top">BACK TO TOP ↑</a></footer>
+</body>
+</html>
