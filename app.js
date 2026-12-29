@@ -1,172 +1,233 @@
-/* ============================================================
-   AIthena site content — edit these arrays to update the website.
-   Add a project/event/member by copying one object and changing it.
-   ============================================================ */
+/* =========================================================
+   AIthena — Editable Data Architecture
+   Update content below without touching index.html.
+   ========================================================= */
+
 const PROJECTS = [
   {
-    number: "01", name: "CampusFlora AI", status: "LIVE PROJECT", featured: true,
-    description: "An AI-assisted campus plant discovery experience designed to make green spaces more engaging, accessible, and interactive.",
-    tech: ["Python", "Ollama · qwen3.5:4b", "HTML / CSS / JS", "Netlify", "QR Automation"],
-    url: "https://campusflora.netlify.app/", linkLabel: "EXPLORE LIVE PROJECT ↗", glyph: "CF"
+    title: "CampusFlora AI",
+    status: "Live",
+    featured: true,
+    description:
+      "AI-cataloged campus biodiversity platform for ITM Kharghar. Uses an offline local vision pipeline to generate structured botanical profiles and printable QR tags backed by a zero-latency static web app.",
+    tags: ["Python", "Ollama qwen3.5:4b", "HTML/CSS/JavaScript", "Netlify", "QR Automation"],
+    link: "https://campusflora.netlify.app/",
+    linkLabel: "Launch Live Demo"
   },
   {
-    number: "02", name: "Project 02", status: "COMING SOON", featured: false,
-    description: "A new applied AI experiment is taking shape. Check back as the club turns its next idea into a working build.",
-    tech: ["Applied AI", "Research", "2027"], url: "", linkLabel: "IN DEVELOPMENT", glyph: "02"
-  },
-  {
-    number: "03", name: "Project 03", status: "COMING SOON", featured: false,
-    description: "A future club build focused on practical problem-solving, creative technology, and measurable impact.",
-    tech: ["Innovation", "Business Use Case", "2027"], url: "", linkLabel: "IN DEVELOPMENT", glyph: "03"
+    title: "Upcoming Build 02",
+    status: "Coming Soon",
+    featured: false,
+    description:
+      "Next Applied AI initiative from the MBA Applied AI 2026–2028 cohort. Details will be published upon launch.",
+    tags: ["Applied AI", "2027 Roadmap"],
+    link: null,
+    linkLabel: ""
   }
 ];
 
 const EVENTS = [
   {
-    date: "23 DEC 2026", type: "CLUB MILESTONE", title: "AIthena Opening Ceremony",
-    description: "The official launch of the MBA Applied AI Club at ITM Business School, Kharghar.",
-    state: "OPENING CEREMONY", featured: true
-  },
-  {
-    date: "2027", type: "WORKSHOP", title: "Hands-on AI Workshop",
-    description: "A practical learning session — details and registration to be announced.",
-    state: "COMING SOON"
-  },
-  {
-    date: "2027", type: "BUILD / HACKATHON", title: "AI Build Sprint",
-    description: "A collaborative challenge to prototype solutions for real-world problems.",
-    state: "COMING SOON"
-  },
-  {
-    date: "2027", type: "SPEAKER SESSION", title: "Industry Perspectives",
-    description: "Conversations with practitioners working at the intersection of AI and business.",
-    state: "COMING SOON"
+    date: "23 December 2026",
+    title: "AIthena Opening Ceremony",
+    location: "ITM Business School, Kharghar",
+    description:
+      "Official launch of AIthena — the student-led MBA Applied AI Club by the 2026–2028 batch."
   }
 ];
 
-/* Replace these sample entries with the confirmed committee details.
-   Use a full LinkedIn profile URL, or leave linkedin as an empty string. */
-const TEAM = [
-  { name: "Member Name", role: "Club President", linkedin: "", initials: "MN" },
-  { name: "Member Name", role: "Vice President", linkedin: "", initials: "MN" },
-  { name: "Member Name", role: "Technical Lead", linkedin: "", initials: "MN" },
-  { name: "Member Name", role: "Creative & Media Lead", linkedin: "", initials: "MN" },
-  { name: "Member Name", role: "Events & Operations", linkedin: "", initials: "MN" },
-  { name: "Member Name", role: "Research & Projects", linkedin: "", initials: "MN" },
-  { name: "Member Name", role: "Industry Relations", linkedin: "", initials: "MN" },
-  { name: "Member Name", role: "Community & Outreach", linkedin: "", initials: "MN" }
+const OPENING_PHOTOS = [
+  {
+    src: "img/op1.heic",
+    alt: "AIthena committee and students holding the club banner at ITM Kharghar Opening Ceremony",
+    title: "The Founding Cohort",
+    caption: "AIthena Opening Ceremony · 23 December 2026 · ITM Kharghar",
+    featured: true
+  },
+  {
+    src: "img/op2.heic",
+    alt: "Faculty and MBA Applied AI students gathered in the ITM Kharghar courtyard",
+    title: "Faculty & Batch Together",
+    caption: "ITM Business School courtyard · Kharghar, Navi Mumbai",
+    featured: false
+  },
+  {
+    src: "img/op3.jpg",
+    alt: "Unveiling the AIthena club banner during the opening ceremony",
+    title: "The Official Unveiling",
+    caption: "Unveiling AIthena · The AI Club",
+    featured: false
+  }
 ];
 
-const projectGrid = document.querySelector("#projects-grid");
-const eventsList = document.querySelector("#events-list");
-const teamGrid = document.querySelector("#team-grid");
+const TEAM = [
+  {
+    name: "Update Member Name",
+    role: "Committee Role",
+    linkedin: "https://www.linkedin.com/company/aithena-itm"
+  },
+  {
+    name: "Update Member Name",
+    role: "Committee Role",
+    linkedin: "https://www.linkedin.com/company/aithena-itm"
+  },
+  {
+    name: "Update Member Name",
+    role: "Committee Role",
+    linkedin: "https://www.linkedin.com/company/aithena-itm"
+  }
+];
 
 function renderProjects() {
-  projectGrid.innerHTML = PROJECTS.map((project) => `
-    <article class="project-card ${project.featured ? "featured" : "coming-card"} reveal">
-      <div class="project-top"><span class="project-index">BUILD / ${project.number}</span><span class="project-status">${project.status}</span></div>
-      <div class="project-visual"><span class="project-glyph">${project.glyph}</span></div>
-      <h3>${project.name}</h3><p>${project.description}</p>
-      <div class="tech-list">${project.tech.map(item => `<span>${item}</span>`).join("")}</div>
-      ${project.url ? `<a class="project-link" href="${project.url}" target="_blank" rel="noreferrer">${project.linkLabel}</a>` : `<span class="project-link coming-label">${project.linkLabel}</span>`}
-    </article>`).join("");
+  const container = document.getElementById("projects-grid");
+  if (!container) return;
+  container.innerHTML = PROJECTS.map((p) => {
+    const tags = p.tags.map((t) => `<span class="tag">${t}</span>`).join("");
+    const statusClass = p.status === "Live" ? "project-status" : "project-status soon";
+    const action = p.link
+      ? `<a href="${p.link}" target="_blank" rel="noopener noreferrer" class="btn btn-primary magnetic" data-magnetic>${p.linkLabel}</a>`
+      : "";
+    return `
+      <article class="glass-card project-card stagger-card ${p.featured ? "featured" : ""}">
+        <span class="${statusClass}">${p.status}</span>
+        <h3>${p.title}</h3>
+        <p>${p.description}</p>
+        <div class="tag-list">${tags}</div>
+        ${action}
+      </article>
+    `;
+  }).join("");
 }
 
 function renderEvents() {
-  eventsList.innerHTML = EVENTS.map(event => `
-    <article class="event-row ${event.featured ? "featured-event" : ""} reveal">
-      <div><div class="event-date">${event.date}</div><div class="event-type">${event.type}</div></div>
-      <div><h3>${event.title}</h3><p>${event.description}</p></div>
-      <div class="event-state">${event.state}</div>
-    </article>`).join("");
+  const container = document.getElementById("events-timeline");
+  if (!container) return;
+  container.innerHTML = EVENTS.map((e) => `
+    <article class="glass-card event-card stagger-card">
+      <div class="event-date">${e.date}</div>
+      <div>
+        <h3>${e.title}</h3>
+        <div class="event-meta">${e.location}</div>
+        <p>${e.description}</p>
+      </div>
+    </article>
+  `).join("");
+}
+
+function renderGallery() {
+  const container = document.getElementById("opening-gallery");
+  if (!container) return;
+  container.innerHTML = OPENING_PHOTOS.map((photo, idx) => `
+    <figure class="gallery-item stagger-card ${photo.featured ? "featured" : ""}" data-index="${idx}" tabindex="0" role="button" aria-label="View ${photo.title}">
+      <img src="${photo.src}" alt="${photo.alt}" loading="lazy" />
+      <figcaption class="gallery-caption">
+        ${photo.title}
+        <span>${photo.caption}</span>
+      </figcaption>
+    </figure>
+  `).join("");
 }
 
 function renderTeam() {
-  teamGrid.innerHTML = TEAM.map(member => `
-    <article class="team-card reveal">
-      <div class="team-avatar">${member.initials || member.name.split(" ").map(part => part[0]).slice(0,2).join("").toUpperCase()}</div>
-      <h3>${member.name}</h3><p>${member.role}</p>
-      ${member.linkedin ? `<a href="${member.linkedin}" target="_blank" rel="noreferrer">LINKEDIN ↗</a>` : ""}
-    </article>`).join("");
+  const container = document.getElementById("team-grid");
+  if (!container) return;
+  container.innerHTML = TEAM.map((m) => `
+    <article class="glass-card team-card stagger-card">
+      <h3>${m.name}</h3>
+      <div class="team-role">${m.role}</div>
+      <a class="team-link" href="${m.linkedin}" target="_blank" rel="noopener noreferrer">
+        LinkedIn &rarr;
+      </a>
+    </article>
+  `).join("");
 }
 
-renderProjects();
-renderEvents();
-renderTeam();
-document.querySelector("#year").textContent = new Date().getFullYear();
+function initNav() {
+  const toggle = document.getElementById("menu-toggle");
+  const links = document.getElementById("nav-links");
+  if (!toggle || !links) return;
+  toggle.addEventListener("click", () => {
+    const isOpen = links.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(isOpen));
+  });
+  links.querySelectorAll("a").forEach((a) => {
+    a.addEventListener("click", () => {
+      links.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+    });
+  });
+}
 
-/* Navigation on compact screens */
-const menuToggle = document.querySelector(".menu-toggle");
-const navLinks = document.querySelector(".nav-links");
-menuToggle.addEventListener("click", () => {
-  const isOpen = navLinks.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
-  menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+function initLightbox() {
+  const lightbox = document.getElementById("lightbox");
+  const img = document.getElementById("lightbox-img");
+  const caption = document.getElementById("lightbox-caption");
+  const closeBtn = document.getElementById("lightbox-close");
+  const prevBtn = document.getElementById("lightbox-prev");
+  const nextBtn = document.getElementById("lightbox-next");
+  if (!lightbox) return;
+  let current = 0;
+
+  function show(index) {
+    current = (index + OPENING_PHOTOS.length) % OPENING_PHOTOS.length;
+    const item = OPENING_PHOTOS[current];
+    img.src = item.src;
+    img.alt = item.alt;
+    caption.textContent = `${item.title} — ${item.caption}`;
+    lightbox.hidden = false;
+  }
+
+  function hide() { lightbox.hidden = true; }
+
+  document.querySelectorAll(".gallery-item").forEach((el) => {
+    el.addEventListener("click", () => show(Number(el.dataset.index)));
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(Number(el.dataset.index)); }
+    });
+  });
+
+  closeBtn.addEventListener("click", hide);
+  prevBtn.addEventListener("click", () => show(current - 1));
+  nextBtn.addEventListener("click", () => show(current + 1));
+  lightbox.addEventListener("click", (e) => { if (e.target === lightbox) hide(); });
+  document.addEventListener("keydown", (e) => {
+    if (lightbox.hidden) return;
+    if (e.key === "Escape") hide();
+    if (e.key === "ArrowLeft") show(current - 1);
+    if (e.key === "ArrowRight") show(current + 1);
+  });
+}
+
+function initMotion() {
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (prefersReduced || typeof gsap === "undefined") return;
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.from(".hero-reveal", { y: 28, opacity: 0, duration: 0.85, stagger: 0.1, ease: "power3.out", clearProps: "transform" });
+  gsap.utils.toArray(".reveal-up").forEach((el) => {
+    gsap.from(el, { y: 26, opacity: 0, duration: 0.75, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 85%", once: true } });
+  });
+  gsap.utils.toArray(".stagger-card").forEach((card, i) => {
+    gsap.from(card, { y: 24, opacity: 0, duration: 0.65, delay: (i % 4) * 0.06, ease: "power2.out", scrollTrigger: { trigger: card, start: "top 88%", once: true } });
+  });
+  document.querySelectorAll("[data-magnetic]").forEach((btn) => {
+    btn.addEventListener("mousemove", (e) => {
+      const rect = btn.getBoundingClientRect();
+      const x = (e.clientX - rect.left - rect.width / 2) * 0.18;
+      const y = (e.clientY - rect.top - rect.height / 2) * 0.18;
+      gsap.to(btn, { x, y, duration: 0.25, ease: "power2.out" });
+    });
+    btn.addEventListener("mouseleave", () => {
+      gsap.to(btn, { x: 0, y: 0, duration: 0.4, ease: "elastic.out(1, 0.5)" });
+    });
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderProjects();
+  renderEvents();
+  renderGallery();
+  renderTeam();
+  initNav();
+  initLightbox();
+  initMotion();
 });
-navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-  navLinks.classList.remove("open");
-  menuToggle.setAttribute("aria-expanded", "false");
-}));
-
-/* Pointer ambience */
-const glow = document.querySelector(".cursor-glow");
-if (window.matchMedia("(pointer:fine)").matches) {
-  window.addEventListener("pointermove", event => {
-    glow.style.left = `${event.clientX}px`;
-    glow.style.top = `${event.clientY}px`;
-    glow.style.opacity = "1";
-  }, { passive: true });
-  document.addEventListener("pointerleave", () => glow.style.opacity = "0");
-}
-
-/* Premium motion: GSAP + ScrollTrigger, with a native fallback. */
-document.documentElement.classList.add("js-ready");
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-function nativeReveal() {
-  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.style.opacity = "1";
-      entry.target.style.transform = "translateY(0)";
-      observer.unobserve(entry.target);
-    }
-  }), { threshold: 0.12 });
-  document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
-}
-function startMotion() {
-  if (reduceMotion) {
-    document.querySelectorAll(".reveal").forEach(el => { el.style.opacity = "1"; el.style.transform = "none"; });
-    return;
-  }
-  if (window.gsap && window.ScrollTrigger) {
-    gsap.registerPlugin(ScrollTrigger);
-    gsap.to(".hero-copy .eyebrow", { opacity: 1, y: 0, duration: .8, ease: "power3.out", delay: .12 });
-    gsap.from(".hero-title", { opacity: 0, y: 45, duration: 1.05, ease: "power4.out", delay: .2 });
-    gsap.from(".hero-description, .hero-actions, .hero-footnote", { opacity: 0, y: 18, duration: .8, stagger: .12, ease: "power3.out", delay: .55 });
-    gsap.from(".hero-art", { opacity: 0, scale: .9, duration: 1.25, ease: "power3.out", delay: .25 });
-    gsap.from(".stat", { opacity: 0, y: 20, duration: .7, stagger: .1, ease: "power3.out", delay: .9 });
-    gsap.utils.toArray(".reveal").forEach(el => {
-      if (el.closest(".hero")) return;
-      gsap.fromTo(el, { opacity: 0, y: 28 }, {
-        opacity: 1, y: 0, duration: .8, ease: "power3.out",
-        scrollTrigger: { trigger: el, start: "top 88%", once: true }
-      });
-    });
-    gsap.to(".hero-logo-wrap", { y: -12, rotate: 1.2, duration: 4, yoyo: true, repeat: -1, ease: "sine.inOut" });
-    gsap.to(".orbit-one", { rotate: 336, duration: 38, repeat: -1, ease: "none" });
-    gsap.to(".orbit-two", { rotate: 414, duration: 52, repeat: -1, ease: "none" });
-    gsap.to(".orbit-three", { rotate: 372, duration: 70, repeat: -1, ease: "none" });
-    document.querySelectorAll(".magnetic").forEach(button => {
-      button.addEventListener("pointermove", e => {
-        const rect = button.getBoundingClientRect();
-        const x = e.clientX - rect.left - rect.width / 2;
-        const y = e.clientY - rect.top - rect.height / 2;
-        gsap.to(button, { x: x * .12, y: y * .18, duration: .35, ease: "power2.out" });
-      });
-      button.addEventListener("pointerleave", () => gsap.to(button, { x: 0, y: 0, duration: .5, ease: "elastic.out(1,.4)" }));
-    });
-  } else {
-    nativeReveal();
-  }
-}
-if (document.readyState === "complete") startMotion();
-else window.addEventListener("load", startMotion, { once: true });
