@@ -38,14 +38,14 @@ const EVENTS = [
 
 const OPENING_PHOTOS = [
   {
-    src: "img/op1.heic",
+    src: "img/op1.jpg",
     alt: "AIthena committee and students holding the club banner at ITM Kharghar Opening Ceremony",
     title: "The Founding Cohort",
     caption: "AIthena Opening Ceremony · 23 December 2026 · ITM Kharghar",
     featured: true
   },
   {
-    src: "img/op2.heic",
+    src: "img/op2.jpg",
     alt: "Faculty and MBA Applied AI students gathered in the ITM Kharghar courtyard",
     title: "Faculty & Batch Together",
     caption: "ITM Business School courtyard · Kharghar, Navi Mumbai",
